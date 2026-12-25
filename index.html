@@ -63,7 +63,7 @@ button:active{background:#444}
 </div>
 
 <script>
-var ctx=c.getContext("2d"),T=32,M=64,md="f",en=null,ov=0,fl=0,sk=0,bg="0",mvg=0,jp=null,steps=[],rollItem=null,rollTimer=null,KEY="mio7",IM={};
+var ctx=c.getContext("2d"),T=32,M=64,md="f",en=null,ov=0,fl=0,sk=0,bg="0",mvg=0,jp=null,steps=[],lockUntil=0,rollItem=null,rollTimer=null,KEY="mio7",IM={};
 ["mio","tama","kero","manu","fuku","reizo","chami","boss"].forEach(function(k){var i=new Image();i.onload=function(){IM[k]=i;draw();};i.src=k+".png";});
 var PAL={Y:"#fd0",F:"#fc9",R:"#e33",W:"#fff",K:"#667",G:"#3c4",N:"#852",P:"#d3f"};
 var SP={
@@ -116,8 +116,6 @@ function startNew(){initData();ov=0;en=null;jp=null;rollItem=null;steps=[];tscr.
 
 
 
-
-
 function startLoad(){
   if(!localStorage.getItem(KEY)){alert("ぼうけんのしょが ありません！");return;}
   tscr.classList.add("hide");game.classList.remove("hide");ld();
@@ -128,6 +126,7 @@ function backToTitle(){
   game.classList.add("hide");tscr.classList.remove("hide");
 }
 function tapScreen(){
+  if(Date.now()<lockUntil)return;
   if(md==="end"){backToTitle();return;}
   if(jp){jp=null;draw();return;}
   if(md==="b"&&steps.length>0){nextStep();}
@@ -164,8 +163,12 @@ function setM(m){
   draw();
 }
 function enc(mob,t){
-  en=JSON.parse(JSON.stringify(mob));en.mhp=en.hp;en.sts=[];steps=[];bg=t;pm.classList.add("hide");msg.innerHTML=en.n+" が あらわれた！";fl=4;
-  var iv=setInterval(function(){fl--;draw();if(fl<=0){clearInterval(iv);q=[];ti=0;setM("b");ask();}},55);
+  en=JSON.parse(JSON.stringify(mob));en.mhp=en.hp;en.sts=[];
+  steps=[{type:"end"}];
+  bg=t;pm.classList.add("hide");
+  msg.innerHTML=en.n+" が あらわれた！ ▼";
+  fl=4;lockUntil=Date.now()+450;
+  var iv=setInterval(function(){fl--;draw();if(fl<=0){clearInterval(iv);q=[];ti=0;setM("b");}},55);
 }
 function mv(dx,dy){
   if(ov||md!=="f"||fl>0||mvg)return;
@@ -176,7 +179,7 @@ function mv(dx,dy){
   (function anim(){st++;pos.rx=sx+(nx-sx)*(st/5);pos.ry=sy+(ny-sy)*(st/5);draw();if(st<5)requestAnimationFrame(anim);else{pos.rx=nx;pos.ry=ny;mvg=0;after(nx,ny,t);}})();
 }
 function after(nx,ny,t){
-  for(var j=0;j<recs.length;j++){var rc=recs[j];if(!rc.ok&&rc.x===nx&&rc.y===ny){rc.ok=1;rc.on=act().length<7?1:0;pty.push(JSON.parse(JSON.stringify(rc)));jp=rc;msg.innerHTML=""+rc.n+" が なかまに くわわった！<br>ひっさつ："+rc.sk;draw();return;}}
+  for(var j=0;j<recs.length;j++){var rc=recs[j];if(!rc.ok&&rc.x===nx&&rc.y===ny){rc.ok=1;rc.on=act().length<7?1:0;pty.push(JSON.parse(JSON.stringify(rc)));jp=rc;lockUntil=Date.now()+350;msg.innerHTML=""+rc.n+" が なかまに くわわった！<br>ひっさつ："+rc.sk;draw();return;}}
   for(var i=0;i<its.length;i++){var it=its[i];if(!it.g&&it.x===nx&&it.y===ny){it.g=1;pty.forEach(function(m){if(it.t==="atk")m.atk+=it.v;if(it.t==="def")m.def+=it.v;if(it.t==="hp"){m.mhp+=it.v;m.hp=m.mhp;}});msg.innerHTML="たからばこ！ "+it.n+" 入手！全員強化！";draw();return;}}
   if(t==="4"){pty.forEach(function(m){m.hp=m.mhp;m.mp=m.mmp;});msg.innerHTML="やどやで 全員ぜんかいふく！";draw();return;}
   if(t==="5"){enc(BOSS,t);return;}
@@ -193,7 +196,7 @@ function ask(){
   msg.innerHTML=""+cur.n+" の こうどうは？";
 }
 function cmd(c){
-  if(ov||md!=="b"||!en||sk>0||steps.length>0)return;
+  if(ov||md!=="b"||!en||sk>0||steps.length>0||Date.now()<lockUntil)return;
   var cur=act()[ti];if(!cur)return;
   if(c==="s"&&cur.mp<cur.mc){msg.innerHTML=cur.n+" は MPが たりない！";return;}
   q.push({m:cur,c:c});ti++;ask();
@@ -233,7 +236,7 @@ function startEndRoll(){
   showCast();
 }
 function nextStep(){
-  if(ov||sk>0||steps.length===0)return;
+  if(ov||sk>0||steps.length===0||Date.now()<lockUntil)return;
   var st=steps.shift(),ap=act();
   if(st.type==="ally"){
     var m=st.m,c=st.c;
@@ -397,6 +400,7 @@ function draw(){
 }
 document.onkeydown=function(e){
   if(tscr.classList.contains("hide")){
+    if(Date.now()<lockUntil)return;
     if(md==="end"){backToTitle();return;}
     if(jp){jp=null;draw();return;}
     if(md==="f"){if(e.key==="ArrowUp")mv(0,-1);if(e.key==="ArrowDown")mv(0,1);if(e.key==="ArrowLeft")mv(-1,0);if(e.key==="ArrowRight")mv(1,0);}
@@ -407,6 +411,7 @@ document.onkeydown=function(e){
   }
 };
 draw();
+
 
 
 
