@@ -5,33 +5,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>YuNo QUEST - みおちんと6人の勇者たち</title>
 <style>
-body{background:#000;color:#fff;font-family:monospace;text-align:center;margin:4px;user-select:none}
-.w{width:320px;margin:3px auto;border:2px solid #fff;border-radius:6px;padding:4px;box-sizing:border-box;font-size:10px;line-height:1.25;text-align:left}
-#msg{height:54px;font-size:11px;overflow-y:auto;cursor:pointer}
-canvas{border:2px solid #fff;border-radius:6px;image-rendering:pixelated}
-.pad{width:320px;margin:4px auto}
-.dp{display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,36px);gap:3px;justify-content:center}
-.cm,.g2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.sv{display:flex;gap:4px;margin-top:4px}
-.sv button{flex:1;font-size:11px;padding:6px 2px}
-button{background:#000;color:#fff;border:2px solid #fff;border-radius:6px;font-size:11px;font-weight:bold;padding:6px 2px;touch-action:manipulation;cursor:pointer}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:#000;color:#fff;font-family:monospace;text-align:center;margin:0;padding:2px 0;user-select:none;-webkit-text-size-adjust:100%;overflow-x:hidden}
+.w{width:312px;margin:2px auto;border:1.5px solid #fff;border-radius:5px;padding:3px;font-size:9px;line-height:1.2;text-align:left}
+#msg{height:40px;font-size:10px;line-height:1.25;overflow-y:auto;cursor:pointer}
+canvas{display:block;width:312px;height:234px;margin:2px auto;border:1.5px solid #fff;border-radius:5px;image-rendering:pixelated}
+.pad{width:312px;margin:2px auto}
+.dp{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,28px);gap:2px;justify-content:center}
+.cm{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.sv{display:flex;gap:3px;margin-top:3px}
+.sv button{flex:1;font-size:10px;padding:4px 1px}
+button{background:#000;color:#fff;border:1.5px solid #fff;border-radius:5px;font-size:10px;font-weight:bold;padding:4px 2px;touch-action:manipulation;cursor:pointer}
 button:active{background:#444}
-.hide{display:none}
-.row{display:flex;justify-content:space-between;border-bottom:1px solid #353;padding:3px 0}
-.row button{padding:2px 5px;font-size:10px;margin-left:2px}
+.hide{display:none!important}
+.row{display:flex;justify-content:space-between;border-bottom:1px solid #353;padding:2px 0}
+.row button{padding:1px 4px;font-size:9px;margin-left:2px}
 .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
-.pb{border:1px solid #666;border-radius:3px;padding:2px;font-size:8px;line-height:1.2;overflow:hidden;white-space:nowrap}
-.pi{border-top:1px solid #444;margin-top:3px;padding-top:2px;font-size:9px;display:flex;justify-content:space-between}
-#tscr{width:320px;margin:10px auto;border:2px solid #fff;border-radius:8px;padding:12px 8px;box-sizing:border-box;background:#0a0a14}
-#tscr img{width:100%;border-radius:6px;margin-bottom:12px;background:#fcf9e8}
-.tbtn{display:block;width:200px;margin:8px auto;padding:10px;font-size:14px;border-color:#fd0;color:#fd0}
+.pb{border:1px solid #666;border-radius:3px;padding:1px 2px;font-size:7.5px;line-height:1.15;overflow:hidden;white-space:nowrap}
+.pi{border-top:1px solid #444;margin-top:2px;padding-top:1px;font-size:8.5px;display:flex;justify-content:space-between}
+#tscr{width:312px;margin:6px auto;border:2px solid #fff;border-radius:8px;padding:10px 6px;background:#0a0a14}
+#tscr img{width:100%;max-height:190px;object-fit:contain;border-radius:6px;margin-bottom:8px;background:#fcf9e8}
+.tbtn{display:block;width:190px;margin:6px auto;padding:8px;font-size:13px;border-color:#fd0;color:#fd0}
 </style>
 </head>
 <body>
 <div id="tscr">
   <img src="title.png" alt="YuNo QUEST" onerror="this.style.display='none';talt.style.display='block'">
-  <div id="talt" style="display:none;font-size:26px;font-weight:bold;color:#fd0;margin:24px 0">YuNo QUEST</div>
-  <div style="font-size:11px;color:#ccc;margin-bottom:12px">〜 みおちんと6人の勇者たち 〜</div>
+  <div id="talt" style="display:none;font-size:24px;font-weight:bold;color:#fd0;margin:20px 0">YuNo QUEST</div>
+  <div style="font-size:10px;color:#ccc;margin-bottom:8px">〜 みおちんと6人の勇者たち 〜</div>
   <button class="tbtn" onclick="startNew()">▶ はじめから</button>
   <button class="tbtn" style="border-color:#4f8;color:#6fa" onclick="startLoad()">▶ つづきから</button>
 </div>
@@ -52,7 +53,7 @@ button:active{background:#444}
       <button onclick="cmd('g')">ぼうぎょ</button><button onclick="cmd('r')">にげる</button>
     </div>
     <div id="tp" class="hide">
-      <button style="width:100%;padding:10px;border-color:#fd0;color:#fd0" onclick="nextStep()">▼ タップしてつぎへ</button>
+      <button style="width:100%;padding:8px;border-color:#fd0;color:#fd0" onclick="nextStep()">▼ タップしてつぎへ</button>
     </div>
     <div class="sv">
       <button style="border-color:#4f8;color:#6fa" onclick="togP()">編成(7人)</button>
@@ -64,7 +65,9 @@ button:active{background:#444}
 
 <script>
 var ctx=c.getContext("2d"),T=32,M=64,md="f",en=null,ov=0,fl=0,sk=0,bg="0",mvg=0,jp=null,steps=[],lockUntil=0,rollItem=null,rollTimer=null,KEY="mio7",IM={};
-["mio","tama","kero","manu","fuku","reizo","chami","boss"].forEach(function(k){var i=new Image();i.onload=function(){IM[k]=i;draw();};i.src=k+".png";});
+["mio","tama","kero","manu","fuku","reizo","chami","boss","stalker"].forEach(function(k){
+  var i=new Image();i.onload=function(){IM[k]=i;draw();};i.src=k+".png";
+});
 var PAL={Y:"#fd0",F:"#fc9",R:"#e33",W:"#fff",K:"#667",G:"#3c4",N:"#852",P:"#d3f"};
 var SP={
   mio:[".....RRRRRR.....","....RRRRRRRR....","....RYYYYYYR....","...YFFFFFFFFY...","...YFKKFFKKFY...","...YFFFFFFFFY...","....YFFFFFFY....","..PP.RRRRRR.PP..","..PP.RRRRRR.PP..","..PP.RRRRRR.PP..","....RRRRRRRR....",".....RR..RR.....","....RRR..RRR....","....NNN..NNN....","...NNNN..NNNN...","................"],
@@ -111,6 +114,7 @@ initData();
 
 
 
+
 // 1. ボス（BOSS）のパラメーター
 
 // BOSS={ ... } の中の数値を直接書き換えます。
@@ -134,308 +138,319 @@ initData();
 // • exp: 経験値（現在 5+s*7 なので、ストーカー1は 12、ストーカー10は 75 です）
 
 
+
+// ★ 敵とボスのパラメーターはここを変更します ★
 var MONS=[],BOSS={n:"シャクーレ(?)",s:"boss",hp:1000,atk:60,def:40,exp:500,sk:"みおち～んと大声で叫ぶ",b:1},ti=0,q=[];
-for(var s=1;s<=10;s++)MONS.push({n:"ストーカー"+s,s:"stalker",hp:14+s*14,atk:7+s*3,def:1+Math.floor(s*1.5),exp:5+s*7});
+for(var s=1;s<=10;s++){
+  MONS.push({n:"ストーカー"+s,s:"stalker",hp:14+s*14,atk:7+s*3,def:1+Math.floor(s*1.6),exp:5+s*7});
+}
+
+
+
+
+
 
 function startNew(){initData();ov=0;en=null;jp=null;rollItem=null;steps=[];tscr.classList.add("hide");game.classList.remove("hide");msg.innerHTML="仲間6人(緑)を集め、北東のシャクーレ(?)を倒せ！";setM("f");}
-
-
-
 function startLoad(){
-  if(!localStorage.getItem(KEY)){alert("ぼうけんのしょが ありません！");return;}
-  tscr.classList.add("hide");game.classList.remove("hide");ld();
+if(!localStorage.getItem(KEY)){alert("ぼうけんのしょが ありません！");return;}
+tscr.classList.add("hide");game.classList.remove("hide");ld();
 }
 function backToTitle(){
-  if(rollTimer){clearTimeout(rollTimer);rollTimer=null;}
-  rollItem=null;ov=0;en=null;jp=null;steps=[];
-  game.classList.add("hide");tscr.classList.remove("hide");
+if(rollTimer){clearInterval(rollTimer);rollTimer=null;}
+rollItem=null;ov=0;en=null;jp=null;steps=[];
+game.classList.add("hide");tscr.classList.remove("hide");
 }
 function tapScreen(){
-  if(Date.now()<lockUntil)return;
-  if(md==="end"){backToTitle();return;}
-  if(jp){jp=null;draw();return;}
-  if(md==="b"&&steps.length>0){nextStep();}
+if(Date.now()<lockUntil)return;
+if(md==="end"){backToTitle();return;}
+if(jp){jp=null;draw();return;}
+if(md==="b"&&steps.length>0){nextStep();}
 }
 function act(){return pty.filter(function(m){return m.on;});}
 function togP(){if(md!=="f"||mvg||jp)return;if(!pm.classList.contains("hide")){pm.classList.add("hide");return;}renP();pm.classList.remove("hide");}
 function renP(){
-  pm.innerHTML="<b>【編成】出撃:"+act().length+"/7人</b><br>"+pty.map(function(m,i){
-    return "<div style='display:flex;justify-content:space-between;align-items:center;margin:2px 0;font-size:11px;'><span>"+(i+1)+"."+(m.on?"[出]":"[控]")+m.n+"(L"+m.lv+")H:"+m.hp+"/"+m.mhp+"</span><span>"+
-    (i>0?"<button onclick='swp("+i+","+(i-1)+")'>↑</button>":"")+(i<pty.length-1?"<button onclick='swp("+i+","+(i+1)+")'>↓</button>":"")+
-    (m.id!=="mio"?"<button onclick='ton("+i+")'>"+(m.on?"外す":"入れる")+"</button>":"")+"</span></div>";
-  }).join("")+"<div style='text-align:center;margin-top:4px;'><button onclick='pm.classList.add(\"hide\")'>閉じる</button></div>";
+pm.innerHTML="<b>【編成】出撃:"+act().length+"/7人</b><br>"+pty.map(function(m,i){
+return "<div style='margin:2px 0'>"+(i+1)+(m.on?"[出]":"[控]")+m.n+"(L"+m.lv+")H:"+m.hp+"/"+m.mhp+" "+
+(i>0?"<button onclick='swp("+i+","+(i-1)+")'>↑</button>":"")+
+(i<pty.length-1?"<button onclick='swp("+i+","+(i+1)+")'>↓</button>":"")+
+(m.id!=="mio"?"<button onclick='ton("+i+")'>"+(m.on?"外す":"入れる")+"</button>":"")+"</div>";
+}).join("")+"<button onclick='togP()'>閉じる</button>";
 }
 function swp(a,b){var t=pty[a];pty[a]=pty[b];pty[b]=t;renP();draw();}
 function ton(i){if(pty[i].on){if(act().length>1)pty[i].on=0;}else if(act().length<7)pty[i].on=1;renP();draw();}
 function sv(){if(ov||md!=="f"||mvg||jp)return;localStorage.setItem(KEY,JSON.stringify({pos:{x:pos.x,y:pos.y},pty:pty,g:its.map(function(i){return i.g;}),r:recs.map(function(r){return r.ok;})}));msg.innerHTML="ぼうけんのしょに きろくしました！";}
 function ld(){
-  var raw=localStorage.getItem(KEY);if(!raw){msg.innerHTML="ぼうけんのしょが ありません！";return;}
-  var d=JSON.parse(raw);pos={x:d.pos.x,y:d.pos.y,rx:d.pos.x,ry:d.pos.y};pty=d.pty;
-  its.forEach(function(it,i){it.g=d.g[i]||0;});recs.forEach(function(rc,i){rc.ok=d.r[i]||0;});
-  ov=0;en=null;jp=null;steps=[];pm.classList.add("hide");msg.innerHTML="ぼうけんのしょを よみこみました！";setM("f");
+var raw=localStorage.getItem(KEY);if(!raw){msg.innerHTML="ぼうけんのしょが ありません！";return;}
+var d=JSON.parse(raw);pos={x:d.pos.x,y:d.pos.y,rx:d.pos.x,ry:d.pos.y};pty=d.pty;
+its.forEach(function(it,i){it.g=d.g[i]||0;});recs.forEach(function(rc,i){rc.ok=d.r[i]||0;});
+ov=0;en=null;jp=null;steps=[];pm.classList.add("hide");msg.innerHTML="ぼうけんのしょを よみこみました！";setM("f");
 }
 function dl(){if(!localStorage.getItem(KEY)){msg.innerHTML="けす データが ありません！";return;}if(confirm("ぼうけんのしょを けしますか？")){localStorage.removeItem(KEY);msg.innerHTML="きえてしまった！";if(confirm("最初からやり直しますか？"))location.reload();}}
 function drw(k,px,py,sz){
-  if(IM[k]){ctx.drawImage(IM[k],px,py,sz,sz);return;}
-  var pat=SP[k]||SP.mio,d=sz/16;
-  for(var y=0;y<16;y++)for(var x=0;x<16;x++){var ch=pat[y][x];if(ch!=="."){ctx.fillStyle=PAL[ch];ctx.fillRect(px+x*d,py+y*d,d,d);}}
+if(IM[k]){ctx.drawImage(IM[k],px,py,sz,sz);return;}
+var pat=SP[k]||SP.mio,d=sz/16;
+for(var y=0;y<16;y++)for(var x=0;x<16;x++){var ch=pat[y][x];if(ch!=="."){ctx.fillStyle=PAL[ch];ctx.fillRect(px+x*d,py+y*d,d,d);}}
 }
 function setM(m){
-  md=m;
-  fp.classList.toggle("hide",m!=="f");
-  bp.classList.toggle("hide",!(m==="b"&&steps.length===0));
-  tp.classList.toggle("hide",!(m==="b"&&steps.length>0));
-  draw();
+md=m;
+fp.classList.toggle("hide",m!=="f");
+bp.classList.toggle("hide",!(m==="b"&&steps.length===0));
+tp.classList.toggle("hide",!(m==="b"&&steps.length>0));
+draw();
 }
 function enc(mob,t){
-  en=JSON.parse(JSON.stringify(mob));en.mhp=en.hp;en.sts=[];
-  steps=[{type:"end"}];
-  bg=t;pm.classList.add("hide");
-  msg.innerHTML=en.n+" が あらわれた！ ▼";
-  fl=4;lockUntil=Date.now()+450;
-  var iv=setInterval(function(){fl--;draw();if(fl<=0){clearInterval(iv);q=[];ti=0;setM("b");}},55);
+en=JSON.parse(JSON.stringify(mob));en.mhp=en.hp;en.sts=[];
+steps=[{type:"end"}];
+bg=t;pm.classList.add("hide");
+msg.innerHTML=en.n+" が あらわれた！ ▼";
+fl=4;lockUntil=Date.now()+450;
+var iv=setInterval(function(){fl--;draw();if(fl<=0){clearInterval(iv);q=[];ti=0;setM("b");}},55);
 }
 function mv(dx,dy){
-  if(ov||md!=="f"||fl>0||mvg)return;
-  if(jp){jp=null;draw();return;}
-  pm.classList.add("hide");var nx=pos.x+dx,ny=pos.y+dy,t=MAP[ny]&&MAP[ny][nx];
-  if(!t||t==="2"||t==="3"){msg.innerHTML="そこへは すすめない！";return;}
-  var sx=pos.x,sy=pos.y,st=0;pos.x=nx;pos.y=ny;mvg=1;
-  (function anim(){st++;pos.rx=sx+(nx-sx)*(st/5);pos.ry=sy+(ny-sy)*(st/5);draw();if(st<5)requestAnimationFrame(anim);else{pos.rx=nx;pos.ry=ny;mvg=0;after(nx,ny,t);}})();
+if(ov||md!=="f"||fl>0||mvg)return;
+if(jp){jp=null;draw();return;}
+pm.classList.add("hide");var nx=pos.x+dx,ny=pos.y+dy,t=MAP[ny]&&MAP[ny][nx];
+if(!t||t==="2"||t==="3"){msg.innerHTML="そこへは すすめない！";return;}
+var sx=pos.x,sy=pos.y,st=0;pos.x=nx;pos.y=ny;mvg=1;
+(function anim(){st++;pos.rx=sx+(nx-sx)*(st/5);pos.ry=sy+(ny-sy)*(st/5);draw();if(st<5)requestAnimationFrame(anim);else{pos.rx=nx;pos.ry=ny;mvg=0;after(nx,ny,t);}})();
 }
 function after(nx,ny,t){
-  for(var j=0;j<recs.length;j++){var rc=recs[j];if(!rc.ok&&rc.x===nx&&rc.y===ny){rc.ok=1;rc.on=act().length<7?1:0;pty.push(JSON.parse(JSON.stringify(rc)));jp=rc;lockUntil=Date.now()+350;msg.innerHTML=""+rc.n+" が なかまに くわわった！<br>ひっさつ："+rc.sk;draw();return;}}
-  for(var i=0;i<its.length;i++){var it=its[i];if(!it.g&&it.x===nx&&it.y===ny){it.g=1;pty.forEach(function(m){if(it.t==="atk")m.atk+=it.v;if(it.t==="def")m.def+=it.v;if(it.t==="hp"){m.mhp+=it.v;m.hp=m.mhp;}});msg.innerHTML="たからばこ！ "+it.n+" 入手！全員強化！";draw();return;}}
-  if(t==="4"){pty.forEach(function(m){m.hp=m.mhp;m.mp=m.mmp;});msg.innerHTML="やどやで 全員ぜんかいふく！";draw();return;}
-  if(t==="5"){enc(BOSS,t);return;}
-  if(Math.random()<((t==="1"||t==="6")?0.20:0.10)){var idx=Math.floor(Math.min(.99,(nx+M-1-ny)/(M*2))*10);if(idx>0&&Math.random()<.35)idx--;enc(MONS[idx],t);}
-  else{msg.innerHTML=t==="6"?"あれちを すすんでいる...":t==="1"?"もりを すすんでいる...":"そうげんを あるいている...";draw();}
+for(var j=0;j<recs.length;j++){var rc=recs[j];if(!rc.ok&&rc.x===nx&&rc.y===ny){rc.ok=1;rc.on=act().length<7?1:0;pty.push(JSON.parse(JSON.stringify(rc)));jp=rc;lockUntil=Date.now()+350;msg.innerHTML=rc.n+" が なかまに くわわった！<br>ひっさつ："+rc.sk;draw();return;}}
+for(var i=0;i<its.length;i++){var it=its[i];if(!it.g&&it.x===nx&&it.y===ny){it.g=1;pty.forEach(function(m){if(it.t==="atk")m.atk+=it.v;if(it.t==="def")m.def+=it.v;if(it.t==="hp"){m.mhp+=it.v;m.hp=m.mhp;}});msg.innerHTML="たからばこ！ "+it.n+" 入手！全員強化！";draw();return;}}
+if(t==="4"){pty.forEach(function(m){m.hp=m.mhp;m.mp=m.mmp;});msg.innerHTML="やどやで 全員ぜんかいふく！";draw();return;}
+if(t==="5"){enc(BOSS,t);return;}
+if(Math.random()<((t==="1"||t==="6")?0.20:0.10)){var idx=Math.floor(Math.min(.99,(nx+M-1-ny)/(M*2))*10);if(idx>0&&Math.random()<.35)idx--;enc(MONS[idx],t);}
+else{msg.innerHTML=t==="6"?"あれちを すすんでいる...":t==="1"?"もりを すすんでいる...":"そうげんを あるいている...";draw();}
 }
 function addSt(s){if(en.sts.indexOf(s)===-1)en.sts.push(s);}
 function ask(){
-  var ap=act();
-  while(ti<ap.length&&ap[ti].hp<=0)ti++;
-  if(ti>=ap.length){buildSteps();return;}
-  var cur=ap[ti];
-  sb.textContent=cur.sk+"(MP"+cur.mc+")";
-  msg.innerHTML=""+cur.n+" の こうどうは？";
+var ap=act();
+while(ti<ap.length&&ap[ti].hp<=0)ti++;
+if(ti>=ap.length){buildSteps();return;}
+var cur=ap[ti];
+sb.textContent=cur.sk+"(MP"+cur.mc+")";
+msg.innerHTML=cur.n+" の こうどうは？";
 }
 function cmd(c){
-  if(ov||md!=="b"||!en||sk>0||steps.length>0||Date.now()<lockUntil)return;
-  var cur=act()[ti];if(!cur)return;
-  if(c==="s"&&cur.mp<cur.mc){msg.innerHTML=cur.n+" は MPが たりない！";return;}
-  q.push({m:cur,c:c});ti++;ask();
+if(ov||md!=="b"||!en||sk>0||steps.length>0||Date.now()<lockUntil)return;
+var cur=act()[ti];if(!cur)return;
+if(c==="s"&&cur.mp<cur.mc){msg.innerHTML=cur.n+" は MPが たりない！";return;}
+q.push({m:cur,c:c});ti++;ask();
 }
 function buildSteps(){
-  steps=[];
-  q.forEach(function(item){steps.push({type:"ally",m:item.m,c:item.c});});
-  steps.push({type:"enemy"});
-  q=[];ti=0;
-  bp.classList.add("hide");
-  tp.classList.remove("hide");
-  nextStep();
+steps=[];
+q.forEach(function(item){steps.push({type:"ally",m:item.m,c:item.c});});
+steps.push({type:"enemy"});
+q=[];ti=0;
+bp.classList.add("hide");
+tp.classList.remove("hide");
+nextStep();
 }
 function startEndRoll(){
-  ov=1;steps=[];
-  fp.classList.add("hide");bp.classList.add("hide");tp.classList.add("hide");
-  var cast=pty.map(function(m,i){
-    return {role:i===0?"主人公":"仲間"+i,sp:m.sp,n:m.n,sk:m.sk};
-  });
-  cast.push({role:"最終ボス",sp:"boss",n:BOSS.n,sk:BOSS.sk});
-  var idx=0;
-  function showCast(){
-    if(idx>=cast.length){
-      rollItem={fin:1};
-      msg.innerHTML="エンドロールしゅうりょう！タイトルへもどります...";
-      draw();
-      rollTimer=setTimeout(backToTitle,3000);
-      return;
-    }
-    rollItem=cast[idx];
-    msg.innerHTML="【キャスト紹介 "+(idx+1)+"/"+cast.length+"】 "+rollItem.role+"："+rollItem.n;
-    md="end";
-    draw();
-    idx++;
-    rollTimer=setTimeout(showCast,3000);
-  }
-  showCast();
+ov=1;steps=[];
+fp.classList.add("hide");bp.classList.add("hide");tp.classList.add("hide");
+var cast=pty.map(function(m,i){
+return {role:i===0?"主人公":"仲間"+i,sp:m.sp,n:m.n,sk:m.sk};
+});
+cast.push({role:"最終ボス",sp:BOSS.s,n:BOSS.n,sk:BOSS.sk});
+var idx=0;
+function showCast(){
+if(idx>=cast.length){
+rollItem={fin:1};
+msg.innerHTML="エンドロールしゅうりょう！タイトルへもどります...";
+draw();
+rollTimer=setTimeout(backToTitle,3000);
+return;
+}
+rollItem=cast[idx];
+msg.innerHTML="【キャスト紹介 "+(idx+1)+"/"+cast.length+"】 "+rollItem.role+"："+rollItem.n;
+md="end";
+draw();
+idx++;
+rollTimer=setTimeout(showCast,3000);
+}
+showCast();
 }
 function nextStep(){
-  if(ov||sk>0||steps.length===0||Date.now()<lockUntil)return;
-  var st=steps.shift(),ap=act();
-  if(st.type==="ally"){
-    var m=st.m,c=st.c;
-    if(m.hp<=0||en.hp<=0){nextStep();return;}m.gd=0;
-    if(c==="g"){m.gd=1;
-      showStep(m.n+" は みをまもっている！",0);
-    }else if(c==="r"){
-      if(!en.b&&Math.random()<.65){
-        steps=[];en=null;msg.innerHTML=m.n+" たちは うまく にげきった！";setM("f");return;
-      }
-      showStep(m.n+" は にげだしたが まわりこまれた！",0);
-    }else if(c==="a"){
-      var dmg=Math.max(1,m.atk-Math.floor(en.def/2)+Math.floor(Math.random()*5)-1);
-      en.hp=Math.max(0,en.hp-dmg);
-      showStep(m.n+"の こうげき！ "+en.n+"に "+dmg+"ダメージ！",1);
-    }else if(c==="s"){
-      m.mp-=m.mc;
-      var dmg=Math.max(4,Math.floor(m.atk*1.35)+m.lv*3-Math.floor(en.def/3));
-      en.hp=Math.max(0,en.hp-dmg);
-      var txt=m.n+"は "+m.sk+"！ "+dmg+"ダメージ！";
-      if(m.st==="love"){addSt("メロメロ");ap.forEach(function(x){if(x.hp>0)x.hp=Math.min(x.mhp,x.hp+15);});txt+=" "+en.n+"は メロメロになった！(味方HP+15)";}
-      else if(m.st==="onion"){addSt("目が見えない");txt+=" "+en.n+"は 目が見えなくなった！";}
-      else if(m.st==="konnyaku"){addSt("滑る");txt+=" "+en.n+"は 足元が滑るようになった！";}
-      else if(m.st==="roll"){addSt("吹き飛ぶ");txt+=" "+en.n+"は 大きく吹き飛んだ！";}
-      else if(m.st==="beam"){addSt("みすぼらしい");en.def=Math.max(0,en.def-4);en.atk=Math.max(2,en.atk-4);txt+=" "+en.n+"は みすぼらしくなった！";}
-      else if(m.st==="cold"){addSt("凍える");txt+=" "+en.n+"は 凍えて震えている！";}
-      else if(m.st==="typo"){addSt("頭がパニック");txt+=" "+en.n+"は 誤字脱字で頭がパニックになった！";}
-      showStep(txt,1);
-    }
-  }else if(st.type==="enemy"){
-    if(en.hp<=0){nextStep();return;}
-    var logs=[];
-    if(en.sts.indexOf("吹き飛ぶ")!==-1){logs.push(en.n+"は 吹き飛んでいて 動けない！");en.sts=en.sts.filter(function(s){return s!=="吹き飛ぶ";});}
-    else if(en.sts.indexOf("凍える")!==-1){var d=12+pty[0].lv*2;en.hp=Math.max(0,en.hp-d);logs.push(en.n+"は 凍えて動けず "+d+"ダメージ！");if(Math.random()<.45)en.sts=en.sts.filter(function(s){return s!=="凍える";});}
-    else if(en.sts.indexOf("メロメロ")!==-1&&Math.random()<.65){logs.push(en.n+"は メロメロで見とれて 攻撃できない！");}
-    else if(en.sts.indexOf("滑る")!==-1&&Math.random()<.6){var d=10+pty[0].lv*2;en.hp=Math.max(0,en.hp-d);logs.push(en.n+"は コンニャクで滑って転び "+d+"ダメージ！");}
-    else if(en.sts.indexOf("頭がパニック")!==-1&&Math.random()<.6){var d=Math.max(5,Math.floor(en.atk*.8));en.hp=Math.max(0,en.hp-d);logs.push(en.n+"は 頭がパニックになり自分を殴った！ "+d+"ダメージ！");}
-    else if(en.b&&Math.random()<.45){
-      logs.push("シャクーレ(?)は「みおち～ん」と大声で叫んだ！");
-      act().forEach(function(t){if(t.hp>0){var d=Math.max(2,Math.floor(en.atk*.65)-Math.floor(t.def/3));if(t.gd)d=Math.max(1,Math.floor(d*.5));t.hp=Math.max(0,t.hp-d);}});
-      logs.push("大声の衝撃でパーティー全員にダメージ！");
-    }else{
-      for(var h=0;h<(en.b?2:1);h++){
-        var al=act().filter(function(x){return x.hp>0;});if(!al.length)break;
-        if(en.sts.indexOf("目が見えない")!==-1&&Math.random()<.65){logs.push(en.n+"の攻撃！ しかし目が見えず外れた！");continue;}
-        var t=al[Math.floor(Math.random()*al.length)],ed=Math.max(1,en.atk-Math.floor(t.def/2)+Math.floor(Math.random()*4)-1);
-        if(t.gd)ed=Math.max(1,Math.floor(ed*.5));t.hp=Math.max(0,t.hp-ed);logs.push(en.n+"の こうげき！ "+t.n+(t.gd?"(防御)":"")+"に "+ed+"ダメージ！");
-      }
-    }
-    showStep(logs.join(" "),0);
-  }else if(st.type==="win"){
-    if(en.b){
-      msg.innerHTML="シャクーレ(?)を たおした！ 世界に平和がもどった！";
-      en=null;
-      setTimeout(startEndRoll,1500);
-      return;
-    }
-    var wlogs=[en.n+"を たおした！ 全員EXP+"+en.exp];
-    pty.forEach(function(m){m.exp+=en.exp;while(m.exp>=m.nxt){m.lv++;m.exp-=m.nxt;m.nxt=Math.floor(m.nxt*1.55);m.mhp+=11;m.hp=m.mhp;m.mmp+=3;m.mp=m.mmp;m.atk+=3;m.def+=2;wlogs.push(m.n+"は LV"+m.lv+"になった！");}});
-    steps=[];en=null;msg.innerHTML=wlogs.join("<br>");setM("f");
-  }else if(st.type==="end"){
-    tp.classList.add("hide");
-    bp.classList.remove("hide");
-    ask();
-  }
+if(ov||sk>0||steps.length===0||Date.now()<lockUntil)return;
+var st=steps.shift(),ap=act();
+if(st.type==="ally"){
+var m=st.m,c=st.c;
+if(m.hp<=0||en.hp<=0){nextStep();return;}m.gd=0;
+if(c==="g"){m.gd=1;
+showStep(m.n+" は みをまもっている！",0);
+}else if(c==="r"){
+if(!en.b&&Math.random()<.65){
+steps=[];en=null;msg.innerHTML=m.n+" たちは うまく にげきった！";setM("f");return;
 }
-
-
-
-
+showStep(m.n+" は にげだしたが まわりこまれた！",0);
+}else if(c==="a"){
+var dmg=Math.max(1,m.atk-Math.floor(en.def/2)+Math.floor(Math.random()*5)-1);
+en.hp=Math.max(0,en.hp-dmg);
+showStep(m.n+"の こうげき！ "+en.n+"に "+dmg+"ダメージ！",1);
+}else if(c==="s"){
+m.mp-=m.mc;
+var dmg=Math.max(4,Math.floor(m.atk*1.35)+m.lv*3-Math.floor(en.def/3));
+en.hp=Math.max(0,en.hp-dmg);
+var txt=m.n+"は "+m.sk+"！ "+dmg+"ダメージ！";
+if(m.st==="love"){addSt("メロメロ");ap.forEach(function(x){if(x.hp>0)x.hp=Math.min(x.mhp,x.hp+15);});txt+=" "+en.n+"は メロメロになった！(味方HP+15)";}
+else if(m.st==="onion"){addSt("目が見えない");txt+=" "+en.n+"は 目が見えなくなった！";}
+else if(m.st==="konnyaku"){addSt("滑る");txt+=" "+en.n+"は 足元が滑るようになった！";}
+else if(m.st==="roll"){addSt("吹き飛ぶ");txt+=" "+en.n+"は 大きく吹き飛んだ！";}
+else if(m.st==="beam"){addSt("みすぼらしい");en.def=Math.max(0,en.def-4);en.atk=Math.max(2,en.atk-4);txt+=" "+en.n+"は みすぼらしくなった！";}
+else if(m.st==="cold"){addSt("凍える");txt+=" "+en.n+"は 凍えて震えている！";}
+else if(m.st==="typo"){addSt("頭がパニック");txt+=" "+en.n+"は 誤字脱字で頭がパニックになった！";}
+showStep(txt,1);
+}
+}else if(st.type==="enemy"){
+if(en.hp<=0){nextStep();return;}
+var logs=[];
+if(en.sts.indexOf("吹き飛ぶ")!==-1){logs.push(en.n+"は 吹き飛んでいて 動けない！");en.sts=en.sts.filter(function(s){return s!=="吹き飛ぶ";});}
+else if(en.sts.indexOf("凍える")!==-1){var d=12+pty[0].lv*2;en.hp=Math.max(0,en.hp-d);logs.push(en.n+"は 凍えて動けず "+d+"ダメージ！");if(Math.random()<.45)en.sts=en.sts.filter(function(s){return s!=="凍える";});}
+else if(en.sts.indexOf("メロメロ")!==-1&&Math.random()<.65){logs.push(en.n+"は メロメロで見とれて 攻撃できない！");}
+else if(en.sts.indexOf("滑る")!==-1&&Math.random()<.6){var d=10+pty[0].lv*2;en.hp=Math.max(0,en.hp-d);logs.push(en.n+"は コンニャクで滑って転び "+d+"ダメージ！");}
+else if(en.sts.indexOf("頭がパニック")!==-1&&Math.random()<.6){var d=Math.max(5,Math.floor(en.atk*.8));en.hp=Math.max(0,en.hp-d);logs.push(en.n+"は 頭がパニックになり自分を殴った！ "+d+"ダメージ！");}
+else if(en.b&&Math.random()<.45){
+logs.push(en.n+"は「"+en.sk+"」！大声で叫んだ！");
+act().forEach(function(t){if(t.hp>0){var d=Math.max(2,Math.floor(en.atk*.65)-Math.floor(t.def/3));if(t.gd)d=Math.max(1,Math.floor(d*.5));t.hp=Math.max(0,t.hp-d);}});
+logs.push("大声の衝撃でパーティー全員にダメージ！");
+}else{
+for(var h=0;h<(en.b?2:1);h++){
+var al=act().filter(function(x){return x.hp>0;});if(!al.length)break;
+if(en.sts.indexOf("目が見えない")!==-1&&Math.random()<.65){logs.push(en.n+"の攻撃！ しかし目が見えず外れた！");continue;}
+var t=al[Math.floor(Math.random()*al.length)],ed=Math.max(1,en.atk-Math.floor(t.def/2)+Math.floor(Math.random()*4)-1);
+if(t.gd)ed=Math.max(1,Math.floor(ed*.5));t.hp=Math.max(0,t.hp-ed);logs.push(en.n+"の こうげき！ "+t.n+(t.gd?"(防御)":"")+"に "+ed+"ダメージ！");
+}
+}
+showStep(logs.join(" "),0);
+}else if(st.type==="win"){
+if(en.b){
+msg.innerHTML=en.n+"を たおした！ 世界に平和がもどった！";
+en=null;
+setTimeout(startEndRoll,1500);
+return;
+}
+var wlogs=[en.n+"を たおした！ 全員EXP+"+en.exp];
+pty.forEach(function(m){m.exp+=en.exp;while(m.exp>=m.nxt){m.lv++;m.exp-=m.nxt;m.nxt=Math.floor(m.nxt*1.55);m.mhp+=11;m.hp=m.mhp;m.mmp+=3;m.mp=m.mmp;m.atk+=3;m.def+=2;wlogs.push(m.n+"は LV"+m.lv+"になった！");}});
+steps=[];en=null;msg.innerHTML=wlogs.join("<br>");setM("f");
+}else if(st.type==="end"){
+tp.classList.add("hide");
+bp.classList.remove("hide");
+ask();
+}
+}
 function showStep(txt,hit){
-  if(en&&en.hp<=0){
-    steps=[{type:"win"}];
-  }else if(!act().some(function(x){return x.hp>0;})){
-    ov=1;msg.innerHTML=txt+"<br>ぜんめつした...";draw();setTimeout(backToTitle,2000);return;
-  }else if(steps.length===0){
-    steps=[{type:"end"}];
-  }
-  msg.innerHTML=txt+" ▼";
-  if(hit){
-    sk=4;var iv=setInterval(function(){sk--;draw();if(sk<=0)clearInterval(iv);},35);
-  }else{
-    draw();
-  }
+if(en&&en.hp<=0){
+steps=[{type:"win"}];
+}else if(!act().some(function(x){return x.hp>0;})){
+ov=1;msg.innerHTML=txt+"<br>ぜんめつした...";draw();setTimeout(backToTitle,2000);return;
+}else if(steps.length===0){
+steps=[{type:"end"}];
 }
+msg.innerHTML=txt+" ▼";
+if(hit){
+sk=4;var iv=setInterval(function(){sk--;draw();if(sk<=0)clearInterval(iv);},35);
+}else{
+draw();
+}
+}
+
+
+
+
+
+
+
 function draw(){
-  ctx.fillStyle="#000";ctx.fillRect(0,0,320,320);
-  if(md==="end"&&rollItem){
-    ctx.strokeStyle="#fd0";ctx.lineWidth=3;ctx.strokeRect(12,12,296,296);
-    ctx.textAlign="center";
-    if(rollItem.fin){
-      ctx.fillStyle="#fd0";ctx.font="bold 22px monospace";
-      ctx.fillText("CONGRATULATIONS!",160,120);
-      ctx.fillStyle="#fff";ctx.font="bold 14px sans-serif";
-      ctx.fillText("THANK YOU FOR PLAYING!",160,165);
-      ctx.fillStyle="#4f8";ctx.font="12px monospace";
-      ctx.fillText("YuNo QUEST",160,205);
-    }else{
-      ctx.fillStyle="#fd0";ctx.font="bold 13px sans-serif";
-      ctx.fillText("〜 ENDING CAST 〜",160,36);
-      ctx.fillStyle="#4f8";ctx.font="bold 14px sans-serif";
-      ctx.fillText("【 "+rollItem.role+" 】",160,62);
-      drw(rollItem.sp,96,76,128);
-      ctx.fillStyle="#fff";ctx.font="bold 18px sans-serif";
-      ctx.fillText(rollItem.n,160,232);
-      ctx.fillStyle="#f84";ctx.font="bold 12px sans-serif";
-      ctx.fillText("必殺技："+rollItem.sk,160,260,280);
-      ctx.fillStyle="#888";ctx.font="10px sans-serif";
-      ctx.fillText("（画面タップでタイトルへ）",160,292);
-    }
-    return;
-  }
-  if(md==="f"){
-    var cx=Math.max(0,Math.min(M-10,pos.rx-4.5)),cy=Math.max(0,Math.min(M-10,pos.ry-4.5)),sx=Math.floor(cx),sy=Math.floor(cy);
-    for(var my=sy;my<=Math.min(M-1,sy+10);my++)for(var mx=sx;mx<=Math.min(M-1,sx+10);mx++){
-      var t=MAP[my][mx],px=Math.round((mx-cx)*T),py=Math.round((my-cy)*T);
-      ctx.fillStyle=t==="2"?"#25c":t==="6"?"#752":"#272";ctx.fillRect(px,py,T,T);
-      if(t==="1")drw("tree",px,py,T);if(t==="3")drw("mnt",px,py,T);if(t==="4")drw("town",px,py,T);if(t==="5")drw("castle",px,py,T);
-    }
-    its.forEach(function(it){if(!it.g)drw("chest",Math.round((it.x-cx)*T),Math.round((it.y-cy)*T),T);});
-    recs.forEach(function(rc){if(!rc.ok)drw(rc.sp,Math.round((rc.x-cx)*T),Math.round((rc.y-cy)*T),T);});
-    drw("mio",Math.round((pos.rx-cx)*T),Math.round((pos.ry-cy)*T),T);
-    ctx.fillStyle="rgba(0,0,0,.75)";ctx.fillRect(246,4,68,68);ctx.strokeStyle="#fff";ctx.lineWidth=1;ctx.strokeRect(246,4,68,68);
-    for(var y=0;y<M;y++)for(var x=0;x<M;x++){var mt=MAP[y][x];ctx.fillStyle=mt==="2"?"#25c":mt==="3"?"#654":mt==="6"?"#752":mt==="4"?"#4ff":mt==="5"?"#f33":"#262";ctx.fillRect(248+x,6+y,1,1);}
-    its.forEach(function(it){if(!it.g){ctx.fillStyle="#fd0";ctx.fillRect(248+it.x,6+it.y,2,2);}});
-    recs.forEach(function(rc){if(!rc.ok){ctx.fillStyle="#4f8";ctx.fillRect(247+rc.x,5+rc.y,3,3);}});
-    ctx.fillStyle="#fff";ctx.fillRect(247+pos.x,5+pos.y,3,3);
-    if(jp){
-      ctx.fillStyle="rgba(0,0,0,.88)";ctx.fillRect(24,24,272,272);ctx.strokeStyle="#4f8";ctx.lineWidth=3;ctx.strokeRect(24,24,272,272);
-      ctx.fillStyle="#4f8";ctx.font="bold 14px sans-serif";ctx.textAlign="center";ctx.fillText("★ なかまに くわわった！ ★",160,52);
-      drw(jp.sp,88,68,144);
-      ctx.fillStyle="#fff";ctx.font="bold 16px sans-serif";ctx.fillText(jp.n+"（LV "+jp.lv+"）",160,236);
-      ctx.fillStyle="#fd0";ctx.font="11px sans-serif";ctx.fillText("ひっさつ："+jp.sk,160,258,256);
-      ctx.fillStyle="#aaa";ctx.font="10px sans-serif";ctx.fillText("【画面タップ または 移動でとじる】",160,282);
-    }
-    if(fl>0&&fl%2){ctx.fillStyle="#fff";ctx.fillRect(0,0,320,320);}
-  }else if(en){
-    ctx.fillStyle=bg==="5"?"#303":bg==="6"?"#421":"#124";ctx.fillRect(24,44,272,102);
-    ctx.fillStyle=bg==="5"?"#515":bg==="6"?"#642":"#152";ctx.fillRect(24,146,272,40);
-    if(bg==="1"){drw("tree",32,110,34);drw("tree",252,110,34);}
-    if(bg==="5"){drw("castle",32,108,36);drw("castle",250,108,36);}
-    ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.strokeRect(24,44,272,142);
-    ctx.fillStyle="#000";ctx.fillRect(30,8,260,28);ctx.strokeRect(30,8,260,28);
-    ctx.fillStyle="#fff";ctx.font="bold 13px monospace";ctx.textAlign="center";
-    ctx.fillText(en.n+(en.sts.length?" ["+en.sts.join("・")+"]":""),160,27);
-    var ox=sk>0?(sk%2?-8:8):0;if(!sk||sk%2)drw(en.s,96+ox,50,128);
-    var rt=Math.max(0,en.hp/en.mhp);ctx.fillStyle="#222";ctx.fillRect(70,196,180,10);
-    ctx.fillStyle=rt>.5?"#3d4":rt>.25?"#fd0":"#e33";ctx.fillRect(70,196,Math.floor(180*rt),10);ctx.strokeRect(70,196,180,10);
-    ctx.fillStyle="#fff";ctx.font="12px monospace";ctx.fillText("HP: "+en.hp+" / "+en.mhp,160,220);
-    act().forEach(function(m,i){
-      var bx=6+i*44;if(m.hp>0)drw(m.sp,bx+7,230,30);
-      ctx.fillStyle=m.hp>0?"#fff":"#f44";ctx.font="6px sans-serif";ctx.fillText(m.n,bx+22,269,42);
-      ctx.font="8px monospace";ctx.fillText(m.hp+"/"+m.mhp,bx+22,280,42);
-    });
-  }
-  var ap=act();
-  hud.innerHTML="<div style='display:flex;flex-wrap:wrap;gap:3px;justify-content:center;'>"+ap.map(function(m){
-    var col=m.hp<=0?"#f55":m.hp<m.mhp*.3?"#fd0":"#fff",bdr=m.hp<=0?"#f55":m.hp<m.mhp*.3?"#fd0":"#666";
-    return "<div style='border:1px solid "+bdr+";padding:2px 4px;border-radius:3px;background:#111;color:"+col+";font-size:10px;line-height:1.2;'>"+m.n+" L"+m.lv+"<br>H:"+m.hp+"/"+m.mhp+"<br>M:"+m.mp+"/"+m.mmp+"</div>";
-  }).join("")+"</div><div style='margin-top:3px;font-size:11px;text-align:center;'>場所:("+pos.x+","+pos.y+") 仲間:"+pty.length+"/7人 (出撃"+ap.length+"人)</div>";
+ctx.fillStyle="#000";ctx.fillRect(0,0,320,320);
+if(md==="end"&&rollItem){
+ctx.strokeStyle="#fd0";ctx.lineWidth=3;ctx.strokeRect(12,12,296,296);
+ctx.textAlign="center";
+if(rollItem.fin){
+ctx.fillStyle="#fd0";ctx.font="bold 22px monospace";
+ctx.fillText("CONGRATULATIONS!",160,120);
+ctx.fillStyle="#fff";ctx.font="bold 14px sans-serif";
+ctx.fillText("THANK YOU FOR PLAYING!",160,165);
+ctx.fillStyle="#4f8";ctx.font="12px monospace";
+ctx.fillText("YuNo QUEST",160,205);
+}else{
+ctx.fillStyle="#fd0";ctx.font="bold 13px sans-serif";
+ctx.fillText("〜 ENDING CAST 〜",160,36);
+ctx.fillStyle="#4f8";ctx.font="bold 14px sans-serif";
+ctx.fillText("【 "+rollItem.role+" 】",160,62);
+drw(rollItem.sp,96,76,128);
+ctx.fillStyle="#fff";ctx.font="bold 18px sans-serif";
+ctx.fillText(rollItem.n,160,232);
+ctx.fillStyle="#f84";ctx.font="bold 12px sans-serif";
+ctx.fillText("必殺技："+rollItem.sk,160,260,280);
+ctx.fillStyle="#888";ctx.font="10px sans-serif";
+ctx.fillText("（画面タップでタイトルへ）",160,292);
+}
+return;
+}
+if(md==="f"){
+var cx=Math.max(0,Math.min(M-10,pos.rx-4.5)),cy=Math.max(0,Math.min(M-10,pos.ry-4.5)),sx=Math.floor(cx),sy=Math.floor(cy);
+for(var my=sy;my<=Math.min(M-1,sy+10);my++)for(var mx=sx;mx<=Math.min(M-1,sx+10);mx++){
+var t=MAP[my][mx],px=Math.round((mx-cx)*T),py=Math.round((my-cy)*T);
+ctx.fillStyle=t==="2"?"#25c":t==="6"?"#752":"#272";ctx.fillRect(px,py,T,T);
+if(t==="1")drw("tree",px,py,T);if(t==="3")drw("mnt",px,py,T);if(t==="4")drw("town",px,py,T);if(t==="5")drw("castle",px,py,T);
+}
+its.forEach(function(it){if(!it.g)drw("chest",Math.round((it.x-cx)*T),Math.round((it.y-cy)*T),T);});
+recs.forEach(function(rc){if(!rc.ok)drw(rc.sp,Math.round((rc.x-cx)*T),Math.round((rc.y-cy)*T),T);});
+drw("mio",Math.round((pos.rx-cx)*T),Math.round((pos.ry-cy)*T),T);
+ctx.fillStyle="rgba(0,0,0,.75)";ctx.fillRect(246,4,68,68);ctx.strokeStyle="#fff";ctx.lineWidth=1;ctx.strokeRect(246,4,68,68);
+for(var y=0;y<M;y++)for(var x=0;x<M;x++){var mt=MAP[y][x];ctx.fillStyle=mt==="2"?"#25c":mt==="3"?"#654":mt==="6"?"#752":mt==="4"?"#4ff":mt==="5"?"#f33":"#262";ctx.fillRect(248+x,6+y,1,1);}
+its.forEach(function(it){if(!it.g){ctx.fillStyle="#fd0";ctx.fillRect(248+it.x,6+it.y,2,2);}});
+recs.forEach(function(rc){if(!rc.ok){ctx.fillStyle="#4f8";ctx.fillRect(247+rc.x,5+rc.y,3,3);}});
+ctx.fillStyle="#fff";ctx.fillRect(247+pos.x,5+pos.y,3,3);
+if(jp){
+ctx.fillStyle="rgba(0,0,0,.88)";ctx.fillRect(24,24,272,272);ctx.strokeStyle="#4f8";ctx.lineWidth=3;ctx.strokeRect(24,24,272,272);
+ctx.fillStyle="#4f8";ctx.font="bold 14px sans-serif";ctx.textAlign="center";ctx.fillText("★ なかまに くわわった！ ★",160,52);
+drw(jp.sp,88,68,144);
+ctx.fillStyle="#fff";ctx.font="bold 16px sans-serif";ctx.fillText(jp.n+"（LV "+jp.lv+"）",160,236);
+ctx.fillStyle="#fd0";ctx.font="11px sans-serif";ctx.fillText("ひっさつ："+jp.sk,160,258,256);
+ctx.fillStyle="#aaa";ctx.font="10px sans-serif";ctx.fillText("【画面タップ または 移動でとじる】",160,282);
+}
+if(fl>0&&fl%2){ctx.fillStyle="#fff";ctx.fillRect(0,0,320,320);}
+}else if(en){
+ctx.fillStyle=bg==="5"?"#303":bg==="6"?"#421":"#124";ctx.fillRect(24,44,272,102);
+ctx.fillStyle=bg==="5"?"#515":bg==="6"?"#642":"#152";ctx.fillRect(24,146,272,40);
+if(bg==="1"){drw("tree",32,110,34);drw("tree",252,110,34);}
+if(bg==="5"){drw("castle",32,108,36);drw("castle",250,108,36);}
+ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.strokeRect(24,44,272,142);
+ctx.fillStyle="#000";ctx.fillRect(30,8,260,28);ctx.strokeRect(30,8,260,28);
+ctx.fillStyle="#fff";ctx.font="bold 13px monospace";ctx.textAlign="center";
+ctx.fillText(en.n+(en.sts.length?" ["+en.sts.join("・")+"]":""),160,27);
+var ox=sk>0?(sk%2?-8:8):0;if(!sk||sk%2)drw(en.s,96+ox,50,128);
+var rt=Math.max(0,en.hp/en.mhp);ctx.fillStyle="#222";ctx.fillRect(70,196,180,10);
+ctx.fillStyle=rt>.5?"#3d4":rt>.25?"#fd0":"#e33";ctx.fillRect(70,196,Math.floor(180*rt),10);ctx.strokeRect(70,196,180,10);
+ctx.fillStyle="#fff";ctx.font="12px monospace";ctx.fillText("HP: "+en.hp+" / "+en.mhp,160,220);
+act().forEach(function(m,i){
+var bx=6+i*44;if(m.hp>0)drw(m.sp,bx+7,230,30);
+ctx.fillStyle=m.hp>0?"#fff":"#f44";ctx.font="6px sans-serif";ctx.fillText(m.n,bx+22,269,42);
+ctx.font="8px monospace";ctx.fillText(m.hp+"/"+m.mhp,bx+22,280,42);
+});
+}
+var ap=act();
+hud.innerHTML="<div style='display:flex;flex-wrap:wrap;gap:2px'>"+ap.map(function(m){
+var col=m.hp<=0?"#f55":m.hp<m.mhp*.3?"#fd0":"#fff";
+return "<div style='border:1px solid #555;padding:1px 3px;font-size:10px;color:"+col+"'>"+m.n+" L"+m.lv+"<br>H:"+m.hp+"/"+m.mhp+"<br>M:"+m.mp+"/"+m.mmp+"</div>";
+}).join("")+"</div><div style='font-size:10px;margin-top:2px'>場所:("+pos.x+","+pos.y+") 仲間:"+pty.length+"/7人(出撃"+ap.length+"人)</div>";
 }
 document.onkeydown=function(e){
-  if(tscr.classList.contains("hide")){
-    if(Date.now()<lockUntil)return;
-    if(md==="end"){backToTitle();return;}
-    if(jp){jp=null;draw();return;}
-    if(md==="f"){if(e.key==="ArrowUp")mv(0,-1);if(e.key==="ArrowDown")mv(0,1);if(e.key==="ArrowLeft")mv(-1,0);if(e.key==="ArrowRight")mv(1,0);}
-    else if(md==="b"){
-      if(steps.length>0){if(e.key==="Enter"||e.key===" "||e.key==="z")nextStep();return;}
-      if(e.key==="1"||e.key==="z")cmd("a");if(e.key==="2"||e.key==="x")cmd("s");if(e.key==="3"||e.key==="c")cmd("g");if(e.key==="4"||e.key==="v")cmd("r");
-    }
-  }
+if(tscr.classList.contains("hide")){
+if(Date.now()<lockUntil)return;
+if(md==="end"){backToTitle();return;}
+if(jp){jp=null;draw();return;}
+if(md==="f"){if(e.key==="ArrowUp")mv(0,-1);if(e.key==="ArrowDown")mv(0,1);if(e.key==="ArrowLeft")mv(-1,0);if(e.key==="ArrowRight")mv(1,0);}
+else if(md==="b"){
+if(steps.length>0){if(e.key==="Enter"||e.key===" "||e.key==="z")nextStep();return;}
+if(e.key==="1"||e.key==="z")cmd("a");if(e.key==="2"||e.key==="x")cmd("s");if(e.key==="3"||e.key==="c")cmd("g");if(e.key==="4"||e.key==="v")cmd("r");
+}
+}
 };
 draw();
+
 
 
 
