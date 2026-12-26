@@ -139,8 +139,8 @@ init();
 
 
 // ★ 敵・ボスのパラメーター変更場所 ★
-var MONS=[],BOSS={n:"シャクーレ(?)",s:"boss",hp:1000,atk:60,def:40,exp:500,sk:"みおち～んと大声で叫ぶ",b:1},ti=0,q=[];
-for(var s=1;s<=10;s++)MONS.push({n:"ストーカー"+s,s:"stalker",hp:14+s*14,atk:7+s*3,def:1+Math.floor(s*1.8),exp:5+s*7});
+var MONS=[],BOSS={n:"シャクーレ(?)",s:"boss",hp:2000,atk:100,def:80,exp:500,sk:"みおち～んと大声で叫ぶ",b:1},ti=0,q=[];
+for(var s=1;s<=10;s++)MONS.push({n:"ストーカー"+s,s:"stalker",hp:14+s*14,atk:7+s*3,def:1+Math.floor(s*2.2),exp:5+s*7});
 function startNew(){init();ov=0;en=null;jp=null;rl=null;stps=[];tscr.classList.add("hide");game.classList.remove("hide");msg.innerHTML="仲間6人(緑)を集め、北東のシャクーレ(?)を倒せ！";setM("f");}
 function startLoad(){if(!localStorage.getItem(KEY)){alert("ぼうけんのしょが ありません！");return;}tscr.classList.add("hide");game.classList.remove("hide");ld();}
 function toTitle(){if(rtm){clearInterval(rtm);rtm=null;}rl=null;ov=0;en=null;jp=null;stps=[];game.classList.add("hide");tscr.classList.remove("hide");}
