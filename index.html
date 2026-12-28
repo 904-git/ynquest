@@ -34,7 +34,7 @@ button:active{background:#444}
 <body>
 <div id="wrap">
   <div id="tscr">
-    <img src="title.png" alt="YuNo QUEST" onerror="this.style.display='none';talt.style.display='block'">
+    <img id="timg" src="title.png" alt="YuNo QUEST" onerror="this.style.display='none';talt.style.display='block'">
     <div id="talt" style="display:none;font-size:24px;font-weight:bold;color:#fd0;margin:20px 0">YuNo QUEST</div>
     <div style="font-size:10px;color:#ccc;margin-bottom:8px">〜 みおちんと6人の勇者たち 〜</div>
     <button class="tbtn" onclick="startNew()">▶ はじめから</button>
@@ -68,7 +68,14 @@ button:active{background:#444}
 </div>
 <script>
 var ctx=c.getContext("2d"),T=32,M=64,md="f",en=null,ov=0,fl=0,sk=0,bg="0",mvg=0,jp=null,stps=[],lk=0,rl=null,rtm=null,KEY="mio7",IM={};
-["mio","tama","kero","manu","fuku","reizo","chami","boss","stalker"].forEach(function(k){var i=new Image();i.onload=function(){IM[k]=i;draw();};i.src=k+".png";});
+
+// ▼ 画像キャッシュをクリアして最新画像を読み込む（?v=現在時刻） ▼
+var VER="?v="+Date.now();
+timg.src="title.png"+VER;
+["mio","tama","kero","manu","fuku","reizo","chami","boss","stalker"].forEach(function(k){
+  var i=new Image();i.onload=function(){IM[k]=i;draw();};i.src=k+".png"+VER;
+});
+
 var PAL={Y:"#fd0",F:"#fc9",R:"#e33",W:"#fff",K:"#667",G:"#3c4",N:"#852",P:"#d3f"};
 var SP={
   mio:[".....RRRRRR.....","....RRRRRRRR....","....RYYYYYYR....","...YFFFFFFFFY...","...YFKKFFKKFY...","...YFFFFFFFFY...","....YFFFFFFY....","..PP.RRRRRR.PP..","..PP.RRRRRR.PP..","..PP.RRRRRR.PP..","....RRRRRRRR....",".....RR..RR.....","....RRR..RRR....","....NNN..NNN....","...NNNN..NNNN...","................"],
