@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>YuNo QUEST - みおちん＆7人の仲間たち RPG</title>
+<title>YURUNON QUEST - みおちんと6人の勇者たち</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;background:#000;color:#fff;font-family:monospace;text-align:center;margin:0;padding:2px;user-select:none;-webkit-text-size-adjust:100%;overflow-x:hidden}
@@ -36,7 +36,7 @@ button:active{background:#444}
   <div id="tscr">
     <img id="timg" src="title.png" alt="YuNo QUEST" onerror="this.style.display='none';talt.style.display='block'">
     <div id="talt" style="display:none;font-size:24px;font-weight:bold;color:#fd0;margin:20px 0">YuNo QUEST</div>
-    <div style="font-size:10px;color:#ccc;margin-bottom:8px">〜 みおちん＆7人の仲間たち 〜</div>
+    <div style="font-size:10px;color:#ccc;margin-bottom:8px">〜 みおちんと6人の勇者たち 〜</div>
     <button class="tbtn" onclick="startNew()">▶ はじめから</button>
     <button class="tbtn" style="border-color:#4f8;color:#6fa" onclick="startLoad()">▶ つづきから</button>
   </div>
@@ -106,7 +106,7 @@ function init(){
     {id:"kero",sp:"kero",n:"ケロぴょん",x:16,y:20,ok:0,lv:3,hp:54,mhp:54,mp:16,mmp:16,atk:16,def:8,exp:0,nxt:24,sk:"コンニャクを足元に投げる",mc:3,st:"konnyaku",on:1,gd:0},
     {id:"chami",sp:"chami",n:"ちゃみちゃみ",x:28,y:42,ok:0,lv:3,hp:50,mhp:50,mp:20,mmp:20,atk:15,def:8,exp:0,nxt:24,sk:"誤字脱字",mc:3,st:"typo",on:1,gd:0},
     {id:"manu",sp:"manu",n:"マヌマヌ",x:35,y:30,ok:0,lv:4,hp:70,mhp:70,mp:16,mmp:16,atk:22,def:11,exp:0,nxt:32,sk:"転がって体当たり",mc:4,st:"roll",on:1,gd:0},
-    {id:"fuku",sp:"fuku",n:"フクちゃま",x:48,y:50,ok:0,lv:5,hp:64,mhp:64,mp:22,mmp:22,atk:24,def:10,exp:0,nxt:42,sk:"びんぼっちゃまビームを出力する",mc:4,st:"beam",on:1,gd:0},
+    {id:"fuku",sp:"fuku",n:"フクちゃま",x:48,y:50,ok:0,lv:5,hp:64,mhp:64,mp:22,mmp:22,atk:24,def:10,exp:0,nxt:42,sk:"大福茶をのませる",mc:4,st:"beam",on:1,gd:0},
     {id:"reizo",sp:"reizo",n:"れいぞうこさん",x:50,y:14,ok:0,lv:6,hp:88,mhp:88,mp:26,mmp:26,atk:26,def:16,exp:0,nxt:55,sk:"扉を開けて冷気を出力する",mc:5,st:"cold",on:1,gd:0}
   ];
   recs.forEach(function(rc){var s=safe(rc.x,rc.y);rc.x=s[0];rc.y=s[1];});
@@ -120,9 +120,33 @@ function init(){
   its.forEach(function(it){var s=safe(it.x,it.y);it.x=s[0];it.y=s[1];});
 }
 init();
-var MONS=[],BOSS={n:"シャクーレ(?)",s:"boss",hp:620,atk:48,def:20,exp:500,sk:"みおち～んと大声で叫ぶ",b:1},ti=0,q=[];
+
+
+// 1. ボス（BOSS）のパラメーター
+
+// BOSS={ ... } の中の数値を直接書き換えます。
+// • n: 名前（例："シャクーレ(?)"）
+// • s: 画像ファイル名（"boss" の場合、boss.png を読み込みます）
+// • hp: 最大HP（例：620 → 1000 にするとタフになります）
+// • atk: 攻撃力（例：48 → 60 にするとダメージが増えます）
+// • def: 守備力（例：20 → 30 にすると硬くなります）
+// • exp: 倒したときの経験値（例：500）
+// • sk: ボスの必殺技名（例："みおち～んと大声で叫ぶ"）
+// • b:1 ボス判定フラグ（ここは 1 のまま変えないでください。クリア判定や2回行動に使っています）
+
+// 2. ザコ敵（MONS / ストーカー1〜10）のパラメーター
+
+// for(var s=1; s<=10; s++) の中の計算式（s には 1 〜 10 の番号が入ります）を書き換えます。
+// • n: 敵の名前（"ストーカー"+s で「ストーカー1」〜「ストーカー10」になります）
+// • s: 画像ファイル名（"stalker" の場合、stalker.png を読み込みます）
+// • hp: HP（現在 14+s*14 なので、ストーカー1は 28、ストーカー10は 154 です）
+// • atk: 攻撃力（現在 7+s*3 なので、ストーカー1は 10、ストーカー10は 37 です）
+// • def: 守備力（現在 1+Math.floor(s*1.3) なので、ストーカー1は 2、ストーカー10は 14 です）
+// • exp: 経験値（現在 5+s*7 なので、ストーカー1は 12、ストーカー10は 75 です）
+
+var MONS=[],BOSS={n:"シャクーレ(?)",s:"boss",hp:5000,atk:100,def:100,exp:1500,sk:"みおち～んと大声で叫ぶ",b:1},ti=0,q=[];
 for(var s=1;s<=10;s++){
-  MONS.push({n:"ストーカー"+s,s:"stalker",hp:14+s*14,atk:7+s*3,def:1+Math.floor(s*1.3),exp:5+s*7});
+  MONS.push({n:"ストーカー"+s,s:"stalker",hp:14+s*30,atk:7+s*10,def:1+Math.floor(s*10),exp:5+s*7});
 }
 function startNew(){init();ov=0;en=null;jp=null;rl=null;stps=[];pad.classList.remove("hide");tscr.classList.add("hide");game.classList.remove("hide");msg.innerHTML="仲間6人(緑)を集め、北東のシャクーレ(?)を倒せ！";setM("f");}
 function startLoad(){if(!localStorage.getItem(KEY)){alert("ぼうけんのしょが ありません！");return;}pad.classList.remove("hide");tscr.classList.add("hide");game.classList.remove("hide");ld();}
@@ -233,7 +257,7 @@ if(m.st==="love"){addSt("メロメロ");ap.forEach(function(x){if(x.hp>0)x.hp=Ma
 else if(m.st==="onion"){addSt("目が見えない");txt+=" "+en.n+"は 目が見えなくなった！";}
 else if(m.st==="konnyaku"){addSt("滑る");txt+=" "+en.n+"は 足元が滑るようになった！";}
 else if(m.st==="roll"){addSt("吹き飛ぶ");txt+=" "+en.n+"は 大きく吹き飛んだ！";}
-else if(m.st==="beam"){addSt("みすぼらしい");en.def=Math.max(0,en.def-4);en.atk=Math.max(2,en.atk-4);txt+=" "+en.n+"は みすぼらしくなった！";}
+else if(m.st==="beam"){addSt("ふしぎなきもち");en.def=Math.max(0,en.def-4);en.atk=Math.max(2,en.atk-4);txt+=" "+en.n+"は ふしぎなきもちになった！";}
 else if(m.st==="cold"){addSt("凍える");txt+=" "+en.n+"は 凍えて震えている！";}
 else if(m.st==="typo"){addSt("頭がパニック");txt+=" "+en.n+"は 誤字脱字で頭がパニックになった！";}
 stp(txt,1);
