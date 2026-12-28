@@ -96,10 +96,9 @@ for(var i=4;i<=60;i++){[58,28,4].forEach(function(y,idx){if(MAP[y][i]==="2"||MAP
 MAP=MAP.map(function(row){return row.join("");});
 
 function safe(tx,ty){if(MAP[ty][tx]==="0"||MAP[ty][tx]==="6")return [tx,ty];for(var r=1;r<15;r++)for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){var ny=ty+dy,nx=tx+dx,t=MAP[ny]&&MAP[ny][nx];if((t==="0"||t==="6")&&!(nx===5&&ny===58))return [nx,ny];}return [tx,ty];}
-var pos,pty,recs,its,tr=[];
+var pos,pty,recs,its;
 function init(){
   pos={x:5,y:58,rx:5,ry:58};
-  tr=[];
   pty=[{id:"mio",sp:"mio",n:"みおちん",lv:1,hp:42,mhp:42,mp:15,mmp:15,atk:11,def:5,exp:0,nxt:12,sk:"愛情を注ぐ",mc:3,st:"love",on:1,gd:0}];
   recs=[
     {id:"tama",sp:"tama",n:"たまちゃん",x:11,y:56,ok:0,lv:1,hp:38,mhp:38,mp:14,mmp:14,atk:10,def:5,exp:0,nxt:12,sk:"玉ねぎを投げる",mc:3,st:"onion",on:1,gd:0},
@@ -148,7 +147,7 @@ init();
 
 // ★ 敵・ボスのパラメーター変更場所 ★
 var MONS=[],BOSS={n:"シャクーレ(?)",s:"boss",hp:5000,atk:200,def:200,exp:1000,sk:"みおち～んと大声で叫ぶ",b:1},ti=0,q=[];
-for(var s=1;s<=10;s++)MONS.push({n:"ストーカー"+s,s:"stalker",hp:14+s*28,atk:7+s*10,def:1+Math.floor(s*7.2),exp:5+s*7});
+for(var s=1;s<=10;s++)MONS.push({n:"ストーカー"+s,s:"stalker",hp:14+s*28,atk:7+s*15,def:1+Math.floor(s*9.2),exp:5+s*7});
 function startNew(){init();ov=0;en=null;jp=null;rl=null;stps=[];tscr.classList.add("hide");game.classList.remove("hide");msg.innerHTML="仲間6人(緑)を集め、北東のシャクーレ(?)を倒せ！";setM("f");}
 function startLoad(){if(!localStorage.getItem(KEY)){alert("ぼうけんのしょが ありません！");return;}tscr.classList.add("hide");game.classList.remove("hide");ld();}
 function toTitle(){if(rtm){clearInterval(rtm);rtm=null;}rl=null;ov=0;en=null;jp=null;stps=[];game.classList.add("hide");tscr.classList.remove("hide");}
@@ -168,7 +167,7 @@ function ton(i){if(pty[i].on){if(act().length>1)pty[i].on=0;}else if(act().lengt
 function sv(){if(ov||md!=="f"||mvg||jp)return;localStorage.setItem(KEY,JSON.stringify({pos:{x:pos.x,y:pos.y},pty:pty,g:its.map(function(i){return i.g;}),r:recs.map(function(r){return r.ok;})}));msg.innerHTML="ぼうけんのしょに きろくしました！";}
 function ld(){
 var raw=localStorage.getItem(KEY);if(!raw){msg.innerHTML="ぼうけんのしょが ありません！";return;}
-var d=JSON.parse(raw);pos={x:d.pos.x,y:d.pos.y,rx:d.pos.x,ry:d.pos.y};tr=[];pty=d.pty;
+var d=JSON.parse(raw);pos={x:d.pos.x,y:d.pos.y,rx:d.pos.x,ry:d.pos.y};pty=d.pty;
 its.forEach(function(it,i){it.g=d.g[i]||0;});recs.forEach(function(rc,i){rc.ok=d.r[i]||0;});
 ov=0;en=null;jp=null;stps=[];pm.classList.add("hide");msg.innerHTML="ぼうけんのしょを よみこみました！";setM("f");
 }
@@ -188,11 +187,7 @@ function mv(dx,dy){
 if(ov||md!=="f"||fl>0||mvg)return;if(jp){jp=null;draw();return;}
 pm.classList.add("hide");var nx=pos.x+dx,ny=pos.y+dy,t=MAP[ny]&&MAP[ny][nx];
 if(!t||t==="2"||t==="3"){msg.innerHTML="そこへは すすめない！";return;}
-
-var sx=pos.x,sy=pos.y,st=0;
-tr.unshift({x:sx,y:sy,px:sx,py:sy});if(tr.length>7)tr.pop();
-pos.x=nx;pos.y=ny;mvg=1;
-
+var sx=pos.x,sy=pos.y,st=0;pos.x=nx;pos.y=ny;mvg=1;
 (function anim(){st++;pos.rx=sx+(nx-sx)*(st/5);pos.ry=sy+(ny-sy)*(st/5);draw();if(st<5)requestAnimationFrame(anim);else{pos.rx=nx;pos.ry=ny;mvg=0;after(nx,ny,t);}})();
 }
 function after(nx,ny,t){
@@ -303,21 +298,8 @@ ctx.fillStyle=t==="2"?"#25c":t==="6"?"#752":"#272";ctx.fillRect(px,py,T,T);
 if(t==="1")drw("tree",px,py,T);if(t==="3")drw("mnt",px,py,T);if(t==="4")drw("town",px,py,T);if(t==="5")drw("castle",px,py,T);
 }
 its.forEach(function(it){if(!it.g)drw("chest",Math.round((it.x-cx)*T),Math.round((it.y-cy)*T),T);});
-
-// recs.forEach(function(rc){if(!rc.ok)drw(rc.sp,Math.round((rc.x-cx)*T),Math.round((rc.y-cy)*T),T);});
-// drw("mio",Math.round((pos.rx-cx)*T),Math.round((pos.ry-cy)*T),T);
-
 recs.forEach(function(rc){if(!rc.ok)drw(rc.sp,Math.round((rc.x-cx)*T),Math.round((rc.y-cy)*T),T);});
-// ▼ 仲間を後ろから順番に引き連れて描画（隊列歩行） ▼
-var apf=act();
-for(var i=apf.length-1;i>=1;i--){
-  var p1=tr[i-1]||pos,p0=(i===1?pos:tr[i-2])||p1;
-  var ratio=mvg?Math.abs(pos.rx-pos.x)+Math.abs(pos.ry-pos.y):0;
-  var fx=p0.x+(p1.x-p0.x)*ratio,fy=p0.y+(p1.y-p0.y)*ratio;
-  drw(apf[i].sp,Math.round((fx-cx)*T),Math.round((fy-cy)*T),T);
-}
-drw(apf[0].sp,Math.round((pos.rx-cx)*T),Math.round((pos.ry-cy)*T),T);
-
+drw("mio",Math.round((pos.rx-cx)*T),Math.round((pos.ry-cy)*T),T);
 ctx.fillStyle="rgba(0,0,0,.75)";ctx.fillRect(246,4,68,68);ctx.strokeStyle="#fff";ctx.lineWidth=1;ctx.strokeRect(246,4,68,68);
 for(var y=0;y<M;y++)for(var x=0;x<M;x++){var mt=MAP[y][x];ctx.fillStyle=mt==="2"?"#25c":mt==="3"?"#654":mt==="6"?"#752":mt==="4"?"#4ff":mt==="5"?"#f33":"#262";ctx.fillRect(248+x,6+y,1,1);}
 its.forEach(function(it){if(!it.g){ctx.fillStyle="#fd0";ctx.fillRect(248+it.x,6+it.y,2,2);}});
