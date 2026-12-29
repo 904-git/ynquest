@@ -283,12 +283,25 @@ if(t.gd)ed=Math.max(1,Math.floor(ed*.5));t.hp=Math.max(0,t.hp-ed);logs.push(en.n
 }
 en.sts=en.sts.filter(function(){return Math.random()>0.5;});
 stp(logs.join(" "),0);
+
 }else if(st.t==="w"){
-if(en.b){ov=1;msg.innerHTML=en.n+"を たおした！ 世界に平和がもどった！ そしてシャクーレではなくシャクールであった...";en=null;setTimeout(endRoll,1500);return;}
+if(en.b){
+// ボス撃破後にワンクッション（タップ待ち）を入れてからエンディングへ
+msg.innerHTML=en.n+"を たおした！ 世界に平和がもどった！ そして、シャクーレではなく、シャクールであった... ▼";
+en=null;
+stps=[{t:"to_end"}];
+lk=Date.now()+500;
+draw();
+return;
+}
 var wl=[en.n+"を たおした！ 全員EXP+"+en.exp];
 pty.forEach(function(m){m.exp+=en.exp;while(m.exp>=m.nxt){m.lv++;m.exp-=m.nxt;m.nxt=Math.floor(m.nxt*1.55);m.mhp+=11;m.hp=m.mhp;m.mmp+=3;m.mp=m.mmp;m.atk+=3;m.def+=2;wl.push(m.n+"は LV"+m.lv+"になった！");}});
 stps=[];en=null;msg.innerHTML=wl.join("<br>");setM("f");
+}else if(st.t==="to_end"){
+endRoll();
 }else if(st.t==="end"){tp.classList.add("hide");bp.classList.remove("hide");ask();}
+
+
 }
 function stp(txt,hit){
 if(en&&en.hp<=0)stps=[{t:"w"}];
